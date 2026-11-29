@@ -240,7 +240,10 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
 // ----- Four Utility Functions and Globals -----------------------------------
 
 //Globals shared by the 2 functions(next_token and match)
-
+//Purpose: Tokens will be stored in globals so they are not lost between functions
+tokentype saved_token; //holds the tonken's type
+string saved_lexme; //holds the word itself
+bool token_available = false; //true = we have a token that hasn't been matched yet
 
 // ** Need syntaxerror1 and syntaxerror2 functions (each takes 2 args)
 //    to display syntax error messages as specified by me.  
