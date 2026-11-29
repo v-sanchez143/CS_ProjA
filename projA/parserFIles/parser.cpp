@@ -130,14 +130,14 @@ bool word (string s)
     }//end of while
 
 
-  // in one of the final states
+  // where did I end up???? in one of the final states
   if (state == q01f || state == q03f) return(true);  // end in a final state
    
    else return(false);
   
 }
 bool period (string s)
-{  
+{  // complete this **
     if (s == ".") //if token is a period('.') -> return true
         return true;
     else //otherwise return false
@@ -239,12 +239,6 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
 
 // ----- Four Utility Functions and Globals -----------------------------------
 
-//Globals shared by the 2 functions(next_token and match)
-//Purpose: Tokens will be stored in globals so they are not lost between functions
-tokentype saved_token; //holds the tonken's type
-string saved_lexme; //holds the word itself
-bool token_available = false; //true = we have a token that hasn't been matched yet
-
 // ** Need syntaxerror1 and syntaxerror2 functions (each takes 2 args)
 //    to display syntax error messages as specified by me.  
 
@@ -267,37 +261,13 @@ void syntaxerror2(saved_lexeme, parser_function)
 // ** Need the updated match and next_token with 2 global vars
 // saved_token and saved_lexeme
 
-// Purpose: 
-//      -> look at the next token w/o using it up
-//      -> calls scanner only if the last token was already matched so 
-//      calling next_token() multiple times in a row returns the same token
-// Done by: R-Gee Capili
-tokentype next_token()
-{
-    if (!token_available) //no unused token waiting
-    {
-        scanner(saved_token, saved_lexeme); //read next word from the input
-        token_available = true; //now one waiting
-    }
+// Purpose: **
+// Done by: **
+tokentype next_token(){}
 
-    return saved_token; //return token type
-}
-
-// Purpose: check if next token is the expected type
-//          if yes -> print statement and use token up so the next
-//          call to next_token() reads a new word
-//          if no -> syntax error
-// Done by: R-Gee Capili
-bool match(tokentype expected) 
-{
-    if (next_token() != expected) //wrong token type
-        syntaxerror1(expected, saved_lexeme); //print error and halt
-
-    //Otherwise
-    cout << "Matched " << tokenName[expected] << endl;
-    token_available = false; //token used up
-    return true;
-}
+// Purpose: **
+// Done by: **
+bool match(tokentype expected) {}
 
 // ----- RDP functions - one per non-term -------------------
 
@@ -312,7 +282,7 @@ cout << ("processing <story>\n");
 story(); //recursivly call story to read multiple stories
 story_prime(); //call story_prime to begin taking apart 
 //the expression and read the next expression or end bc no more sentences
-match(END); // if find eofm then end the cycle 
+match("eofm"); // if find eofm then end the cycle 
 }
 
 // Grammar: <story_prime> -> <sentence> <story_prime> | epsilon
@@ -403,17 +373,7 @@ void after_noun(){
 // Grammar: 
 // Done by:
 
-// Grammar: 
-// Done by:
 
-// Grammar: 
-// Done by:
-
-// Grammar: 
-// Done by:
-
-// Grammar: 
-// Done by:
 void story(){
    // **
 }  // to be implemented as part of the assignment
