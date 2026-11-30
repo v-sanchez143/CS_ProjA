@@ -380,33 +380,107 @@ void after_noun(){
       case object:
          match(OBJECT);
          after_object();
+         break;
       default:
          syntaxerror2(saved_lexeme, "after_noun")
+
    }
 }
 
-// Grammar: 
+// Grammar: <after_object>-> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
 // Done by:
+void after_object(){
+    switch (next_token()){
+        case verb:
+             verb();
+             tense();
+             match(PERIOD);
+             break;
+        case noun:
+            noun();
+            match(DESTINATION);
+            verb();
+            tense();
+            match (PERIOD);
+            break;
+        default:
+            syntaxerror1(saved_lexeme, "verb or noun");
 
-// Grammar: 
+    }
+}
+
+// Grammar: <connector> -> CONNECTOR |epsilon
 // Done by:
+void connector(){
+    switch(next_token()){
+        case connect:
+            match(CONNECTOR);
+            break;
+        default:
+            return;
+    }
+}
 
-// Grammar: 
+// Grammar: <noun> -> WORD1 | PRONOUN
 // Done by:
+void noun(){
+    switch(next_token()){
+        case word:
+            match(WORD1);
+            break;
+        case pronoun:
+            match(PRONOUN);
+            break;
+        default:
+         syntaxerror2(saved_lexeme, "WORD1")
 
-// Grammar: 
+    }
+}
+
+// Grammar: <verb> ->WORD2
 // Done by:
-
-// Grammar: 
+void verb(){
+    match(WORD2);
+    break;
+}
+// Grammar: <tense> -> VERBPAST | VERBPASTNEG |VERB |VERBNEG
 // Done by:
+void tense(){
+    switch(next_token()){
+        case verbpast:
+            match(VERBPAST);
+            break;
+        case verbpastneg:
+            match(VERBPASTNEG);
+            break;
+        case verb:
+            match(VERB);
+            break;
+        case verbneg:
+            match(VERBNEG);
+            break;
+        default:
+            syntaxerror2(saved_lexeme, "verb");
 
-// Grammar: 
+    }
+}
+
+// Grammar: <be> -> IS | WAS 
 // Done by:
+void be(){
+    switch(next_token()){
+        case bee:
+            match(BE);
+            break;
+        case waz:
+            match(WAS);
+            break;
+        default:
+            syntaxerror2(saved_lexeme, "be or was");
 
+    }
+}
 
-void story(){
-   // **
-}  // to be implemented as part of the assignment
 
 //----------- Driver ---------------------------
 
