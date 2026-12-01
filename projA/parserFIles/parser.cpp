@@ -242,7 +242,7 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
 //Globals shared by the 2 functions(next_token and match)
 //Purpose: Tokens will be stored in globals so they are not lost between functions
 tokentype saved_token; //holds the tonken's type
-string saved_lexme; //holds the word itself
+string saved_lexeme; //holds the word itself
 bool token_available = false; //true = we have a token that hasn't been matched yet
 
 // ** Need syntaxerror1 and syntaxerror2 functions (each takes 2 args)
@@ -250,15 +250,21 @@ bool token_available = false; //true = we have a token that hasn't been matched 
 
 // Type of error: match fail, incorrect token type found
 // Done by: Manya Sanchez
-void syntaxerror1(saved_lexeme, token_type)
+// Args/Params:
+// lexeme == the (string) word that was found from saved_lexeme (read by scanner), 
+// expected == the token type the grammar needed from match()
+void syntaxerror1(string lexeme, tokentype expected)
 {
-   cout << "SYNTAX ERROR: expected" << token_type << "but found" << saved_lexeme << endl;
+   cout << "SYNTAX ERROR: expected " << tokenName[expected] << " but found" << lexeme << endl;
    exit (1); //halt
 }
 
 // Type of error: default case in switch stmt picked meaning invalid or unexpected token inputed
 // Done by: Manya Sanchez
-void syntaxerror2(saved_lexeme, parser_function)
+// Args/Params:
+// lexeme == the (string) word that didnt fit from saved_lexeme()
+// parser_function == the (string) name of grammar function that couldnt continue 
+void syntaxerror2(string lexeme, string parser_function)
 {
    cout << "SYNTAX ERROR: unexpected " << saved_lexeme << " found in " << parser_function << endl;
    exit (1); //halt
@@ -281,23 +287,29 @@ tokentype next_token()
     }
 
     return saved_token; //return token type
-}
+} //end of next_token
 
 // Purpose: check if next token is the expected type
 //          if yes -> print statement and use token up so the next
 //          call to next_token() reads a new word
 //          if no -> syntax error
 // Done by: R-Gee Capili
-bool match(tokentype expected) 
+bool match(tokentype expected)
 {
-    if (next_token() != expected) //wrong token type
-        syntaxerror1(expected, saved_lexeme); //print error and halt
+    if (next_token() != expected) //wrong/not matching token type
+    {
+        syntaxerror1(saved_lexeme, expected); //print error and halt
+        return false;
+    }
 
-    //Otherwise
-    cout << "Matched " << tokenName[expected] << endl;
-    token_available = false; //token used up
-    return true;
-}
+    //Otherwise token matches
+    else
+    {
+        cout << "Matched " << tokenName[expected] << endl;
+        token_available = false; //token used up
+        return true;
+    }
+} //end of match
 
 // ----- RDP functions - one per non-term -------------------
 
