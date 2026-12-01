@@ -10,7 +10,7 @@ using namespace std;
    but the old main() function in scanner.cpp should be removed.
 */
 
-// ------------ Scanner.cpp fuctions----------------------- 
+// ------------ Scanner.cpp functions----------------------- 
 bool isVowel(char c); //true if c is a vowel(a e i o u I E)
 bool isDWZJ(char c); //true if c is d/w/z/j ** note y not included because it have its own special rule (check notes) **
 bool isBGKMPR(char c); //true if c is b/g/k/m/p/r ** note h & n not included because they have their own special rule (check notes) **
@@ -317,181 +317,228 @@ bool match(tokentype expected)
 // ** Be sure to put the corresponding grammar rule above each function
 // ** Be sure to put the name of the programmer above each function
 
-// Grammar: <story> -> <story> <prime>
-// Done by: manya sanchez
-void story () {
-cout << ("processing <story>\n");
-story(); //recursivly call story to read multiple stories
-story_prime(); //call story_prime to begin taking apart 
-//the expression and read the next expression or end bc no more sentences
-match(END); // if find eofm then end the cycle 
-}
+//prototypes for RDP functions:
+void story();
+void story_prime();
+void sentence();
+void after_subject();
+void after_noun();
+void after_object();
+void connector();
+void noun();
+void verb();
+void tense();
+void be();
+
+// Grammar: <story> -> <sentence> <story_prime>
+// Done by: manya sanchez & rgee capili
+void story () 
+{
+    cout << "Processing <story>\n";
+    sentence(); //call sentence to read the sentence [every story has a sentence minimum]
+    story_prime(); //call story_prime whether there's another sentence or not [epsilon] 
+    //the expression and read the next expression or end bc no more sentences 
+} //end of story
 
 // Grammar: <story_prime> -> <sentence> <story_prime> | epsilon
-// Done by: manya sanchez
-void story_prime() {
+// Done by: manya sanchez & rgee capili
+//recursion "is there another sentence or done?"
+void story_prime() 
+{
    cout << "Processing <story_prime>\n";
-   switch(next_token()){
-      case read:
-         sentence(); //begin reading current sentence
-         story_prime(); //read the next sentence 
-         break;
-      default: //the nxt token does not belong to a stmt
-         //use epsilon n return
-         return;
-      }
+   
+   switch(next_token()) //sentence can only start with cases (token types): CONNECTOR or WORD1 or PRONOUN
+   {
+    case CONNECTOR:
+    case WORD1:
+    case PRONOUN:
+        sentence(); //there's another sentence -> read it
+        story_prime(); //recursively call it to check if there are more sentences
+        break;
+    
+    default: //eofm / epsilon
+        return;
    }
-  
-}
-// Grammar: <sentence> -> <connector> <noun> SUBJECT <after_noun>
-// Done by: manya sanchez
-void sentence(){
-   cout << "processing <sentence>\n";
-   connector();
-   noun();
-   match (SUBJECT);
-   after_noun();
-}
+
+} //end of story_prime
+
+// Grammar: <sentence> -> <connector> <noun> SUBJECT <afterSUBJECT>
+// Done by: manya sanchez & rgee capili
+void sentence()
+{
+   cout << "Processing <sentence>\n";
+   connector(); //call connector [connector|epsilon]
+   noun(); //word1|pronoun
+   match(SUBJECT); //call match to check [SUBJECT is a terminal from the scanner]
+   after_subject(); //the next possibilities/cases after subject
+} //end of sentence
 
 // Grammar: <after_subject> -> <verb> <tense> PERIOD
-//             | <noun> <after_noun>
-// Done by: manya sanchez
-void after_subject(){
-   cout << "processing <after_subject>\n";
-   switch (next_token()){
-      case verb:
+//             | <noun> <afterNOUN>
+// Done by: manya sanchez & rgee capili
+void after_subject()
+{
+   cout << "Processing <after_subject>\n";
+   switch (next_token()) 
+   {
+      case WORD2:   //<verb> starts w/ WORD2
          verb();
          tense();
-         match(PERIOD);
+         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
          break;
-      case noun:
+      //<noun> starts either w/ WORD1 or PRONOUN
+      case WORD1:   
+      case PRONOUN:
          noun();
          after_noun();
          break;
       default: //syntax error bc it should be a noun or verb token type
-         syntaxerror1( saved_lexeme, "verb or noun");
+          //error func expects a string for the second parameter
+          //so the function is sent as a string
+         syntaxerror2(saved_lexeme, "after_subject"); 
+            
    }  
-}
+} //end of after_subject
 
 // Grammar: <after_noun> -> <be> PERIOD | DESTINATION <verb> <tense> 
 //                PERIOD | OBJECT <after_object>
-// Done by: Manya Sanchez
-void after_noun(){
-   cout << "processing <after_noun>\n";
-   switch (next_token()){
-      case be:
+// Done by: Manya Sanchez & rgee capili
+void after_noun()
+{
+   cout << "Processing <after_noun>\n";
+   switch (next_token())
+   {
+      //<be> starts either w/ IS or WAS
+      case IS:
+      case WAS:
          be();
-         match(PERIOD);
+         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
          break;
-      case dest:
-         match(DESTINATION);
+      case DESTINATION:
+         match(DESTINATION); //call match to check [DESTINATION is a terminal from the scanner]
          verb();
          tense();
-         match(PERIOD);
+         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
          break;
-      case object:
-         match(OBJECT);
+      case OBJECT:
+         match(OBJECT); //call match to check [OBJECT is a terminal from the scanner]
          after_object();
          break;
+      //none match -> syntax error
       default:
-         syntaxerror2(saved_lexeme, "after_noun")
+          syntaxerror2(saved_lexeme, "after_noun"); //print error and halt
 
    }
-}
+} //end of after_noun
 
 // Grammar: <after_object>-> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
-// Done by:
-void after_object(){
-    switch (next_token()){
-        case verb:
+// Done by: Manya Sanchez & rgee capili
+void after_object()
+{
+    cout << "Processing <after_object>\n";
+    switch (next_token())
+    {
+        case WORD2: //<verb> starts w/ WORD2
              verb();
              tense();
-             match(PERIOD);
+             match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
              break;
-        case noun:
+        //<noun> starts either w/ WORD1 or PRONOUN
+        case WORD1:
+        case PRONOUN:
             noun();
-            match(DESTINATION);
+            match(DESTINATION); //call match to check [DESTINATION is a terminal from the scanner]
             verb();
             tense();
-            match (PERIOD);
+            match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
             break;
-        default:
-            syntaxerror1(saved_lexeme, "verb or noun");
-
+        default:    //syntax error: should be verb or noun token type
+            syntaxerror2(saved_lexeme, "after_object");
     }
-}
+} //end of after_object
 
 // Grammar: <connector> -> CONNECTOR |epsilon
-// Done by:
-void connector(){
-    switch(next_token()){
-        case connect:
-            match(CONNECTOR);
+// Done by: Manya Sanchez & rgee capili
+void connector()
+{
+    cout << "Processing <connector>\n";
+    switch(next_token())
+    {
+        case CONNECTOR:
+            match(CONNECTOR); //call match to check [CONNECTOR is a terminal from the scanner]
             break;
+        //no connector: eofm / epsilon
         default:
-            return;
+            break;
     }
-}
+} //end of connector
 
 // Grammar: <noun> -> WORD1 | PRONOUN
 // Done by:
-void noun(){
-    switch(next_token()){
-        case word:
-            match(WORD1);
+void noun()
+{
+    cout << "Processing <noun>\n";
+    switch(next_token())
+    {
+        case WORD1:
+            match(WORD1); //call match to check [WORD1 is a terminal from the scanner]
             break;
-        case pronoun:
-            match(PRONOUN);
+        case PRONOUN:
+            match(PRONOUN); //call match to check [PRONOUN is a terminal from the scanner]
             break;
-        default:
-         syntaxerror2(saved_lexeme, "WORD1")
-
+        default:    //syntax error bc it should be word1 | pronoun token type
+            syntaxerror2(saved_lexeme, "noun");
     }
-}
+} //end of noun
 
-// Grammar: <verb> ->WORD2
+// Grammar: <verb> -> WORD2
 // Done by:
-void verb(){
-    match(WORD2);
-    break;
-}
+void verb()
+{
+    cout << "Processing <verb>\n";
+    match(WORD2); //only one possible choice so match directky
+} //end of verb
+
 // Grammar: <tense> -> VERBPAST | VERBPASTNEG |VERB |VERBNEG
 // Done by:
-void tense(){
+void tense()
+{
+    cout << "Processing <tense>\n";
     switch(next_token()){
-        case verbpast:
-            match(VERBPAST);
+        case VERBPAST:
+            match(VERBPAST); //match to check[VERBPAST is a terminal from the scanner]
             break;
-        case verbpastneg:
-            match(VERBPASTNEG);
+        case VERBPASTNEG:
+            match(VERBPASTNEG); //match to check[VERBPASTNEG is a terminal from the scanner]
             break;
-        case verb:
-            match(VERB);
+        case VERB:
+            match(VERB); //match to check[VERB is a terminal from the scanner]
             break;
-        case verbneg:
-            match(VERBNEG);
+        case VERBNEG:
+            match(VERBNEG); //match to check[VERBNEG is a terminal from the scanner]
             break;
-        default:
-            syntaxerror2(saved_lexeme, "verb");
-
+        default:    //syntax error bc it should be one of the 4 tense token types
+            syntaxerror2(saved_lexeme, "tense");
     }
-}
+} //end of tense
 
 // Grammar: <be> -> IS | WAS 
 // Done by:
-void be(){
-    switch(next_token()){
-        case bee:
-            match(BE);
+void be()
+{
+    cout << "Processing <be>\n";
+    switch(next_token())
+    {
+        case IS:
+            match(IS); //call match to check[IS is a terminal from the scanner]
             break;
-        case waz:
-            match(WAS);
+        case WAS:
+            match(WAS); //call match to check [PERIOD is a terminal from the scanner]
             break;
         default:
-            syntaxerror2(saved_lexeme, "be or was");
-
+            syntaxerror2(saved_lexeme, "be");
     }
-}
+} //end of be
 
 
 //----------- Driver ---------------------------
