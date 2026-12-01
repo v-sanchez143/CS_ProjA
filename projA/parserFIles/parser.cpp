@@ -224,13 +224,33 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
   else
   {
       //both DFAs failed -> lexical error
-      cerr << "Lexical error: " << w << " isn't a valid token\n";
+      cout << "Lexical error: " << w << " isn't a valid token\n";
   tt = ERROR;
    }
 
   // 4. Return the token type & string  (pass by reference)
   
 }//the end of scanner
+
+// ** HELPER FUNCTIONS **
+
+//true if c is a vowel(a e i o u I E)
+bool isVowel(char c) //replaces the V in the DFA trs
+{
+    return(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'I' || c == 'E');
+}
+
+//true if c is d/w/z/j ** note y not included because it have its own special rule (check notes) **
+bool isDWZJ(char c)
+{
+    return(c == 'd' || c == 'w' || c == 'z' || c == 'j');
+}
+
+//true if c is b/g/k/m/p/r ** note h & n not included because they have their own special rule (check notes) **
+bool isBGKMPR(char c)
+{
+    return(c == 'b' || c == 'g' || c == 'k' || c == 'm' || c == 'p' || c == 'r');
+}
 
 
 //=================================================
@@ -474,7 +494,7 @@ void connector()
 } //end of connector
 
 // Grammar: <noun> -> WORD1 | PRONOUN
-// Done by:
+// Done by: Manya Sanchez & rgee capili
 void noun()
 {
     cout << "Processing <noun>\n";
@@ -492,7 +512,7 @@ void noun()
 } //end of noun
 
 // Grammar: <verb> -> WORD2
-// Done by:
+// Done by: Manya Sanchez & rgee capili
 void verb()
 {
     cout << "Processing <verb>\n";
@@ -500,7 +520,7 @@ void verb()
 } //end of verb
 
 // Grammar: <tense> -> VERBPAST | VERBPASTNEG |VERB |VERBNEG
-// Done by:
+// Done by: Manya Sanchez & rgee capili
 void tense()
 {
     cout << "Processing <tense>\n";
@@ -523,7 +543,7 @@ void tense()
 } //end of tense
 
 // Grammar: <be> -> IS | WAS 
-// Done by:
+// Done by: Manya Sanchez & rgee capili
 void be()
 {
     cout << "Processing <be>\n";
