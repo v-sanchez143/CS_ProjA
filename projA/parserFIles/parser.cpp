@@ -224,7 +224,7 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
   else
   {
       //both DFAs failed -> lexical error
-      cout << "Lexical error: " << w << " isn't a valid token\n";
+      cout << "LEXICAL ERROR: invalid token " << w << endl;
   tt = ERROR;
    }
 
@@ -275,7 +275,7 @@ bool token_available = false; //true = we have a token that hasn't been matched 
 // expected == the token type the grammar needed from match()
 void syntaxerror1(string lexeme, tokentype expected)
 {
-   cout << "SYNTAX ERROR: expected " << tokenName[expected] << " but found" << lexeme << endl;
+   cout << "SYNTAX ERROR: expected " << tokenName[expected] << " but found " << lexeme << endl;
    exit (1); //halt
 }
 
