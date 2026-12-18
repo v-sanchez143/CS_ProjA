@@ -309,7 +309,18 @@ lexiconEntry lexicon[LEXICONSIZE] =
 // ** Additions to parser.cpp here:
 //    getEword() - using the current saved_lexeme, look up the English word
 //                 in Lexicon. If it is there return the English word, otherwise return the original lexeme
-//  Done by: ** 
+//  Done by: Rgee capili
+string getEword(string jword)
+{
+    for (int i = 0; i < LEXICONSIZE; i++) //look at each dictionary word
+    {
+        if (jword == lexicon[i].japanese) //if found a match
+            return lexicon[i].english; //return the english translation
+    }
+
+        else //otherwise the loop checked every word and no match found so its not in the dictionary 
+            return jword; //return the japanese word
+}
 
 // ----- Changes to the parser.cpp content ---------------------
 
