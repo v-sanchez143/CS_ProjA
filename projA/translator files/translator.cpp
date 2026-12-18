@@ -566,54 +566,54 @@ lexiconEntry lexicon[LEXICONSIZE] =
 {
     //{japanese, english}
     {"watashi", "I/me"},
-    {"anata", "you"}
-    { "kare", "he/him" }
-    { "kanojo", "she/her" }
-    { "sore", "it" }
-    { "mata", "Also" }
-    { "soshite", "Then" }
-    { "shikashi", "However" }
-    { "dakara", "Therefore" }
-    { "daigaku", "college" }
-    { "kurasu", "class" }
-    { "hon", "book" }
-    { "tesuto", "test" }
-    { "ie", "home" }
-    { "isu", "chair" }
-    { "seito", "student" }
-    { "sensei", "teacher" }
-    { "tomodachi", "friend" }
-    { "jidoosha", "car" }
-    { "gyuunyuu", "milk" }
-    { "biiru", "beer" }
-    { "choucho", "butterfly" }
-    { "ryouri", "cooking" }
-    { "toire", "restroom" }
-    { "gohan", "meal" }
-    { "okane", "money" }
+    {"anata", "you"},
+    { "kare", "he/him" },
+    { "kanojo", "she/her" },
+    { "sore", "it" },
+    { "mata", "Also" },
+    { "soshite", "Then" },
+    { "shikashi", "However" },
+    { "dakara", "Therefore" },
+    { "daigaku", "college" },
+    { "kurasu", "class" },
+    { "hon", "book" },
+    { "tesuto", "test" },
+    { "ie", "home" },
+    { "isu", "chair" },
+    { "seito", "student" },
+    { "sensei", "teacher" },
+    { "tomodachi", "friend" },
+    { "jidoosha", "car" },
+    { "gyuunyuu", "milk" },
+    { "biiru", "beer" },
+    { "choucho", "butterfly" },
+    { "ryouri", "cooking" },
+    { "toire", "restroom" },
+    { "gohan", "meal" },
+    { "okane", "money" },
 
-    { "yasashii", "easy" }
-    { "muzukashii", "difficult" }
-    { "ureshii", "pleased" }
-    { "shiawase", "happy" }
-    { "kanashii", "sad" }
-    { "omoi", "heavy" }
-    { "oishii", "delicious" }
-    { "tennen", "natural" }
+    { "yasashii", "easy" },
+    { "muzukashii", "difficult" },
+    { "ureshii", "pleased" },
+    { "shiawase", "happy" },
+    { "kanashii", "sad" },
+    { "omoi", "heavy" },
+    { "oishii", "delicious" },
+    { "tennen", "natural" },
 
-    { "nakI", "cry" }
-    { "ikI", "go" }
-    { "tabE", "eat" }
-    { "ukE", "take" }
-    { "kakI", "write" }
-    { "yomI", "read" }
-    { "nomI", "drink" }
-    { "agE", "give" }
-    { "moraI", "receive" }
-    { "butsI", "hit" }
-    { "kerI", "kick" }
-    { "shaberI", "talk" }
-    { "yarI", "do" }
+    { "nakI", "cry" },
+    { "ikI", "go" },
+    { "tabE", "eat" },
+    { "ukE", "take" },
+    { "kakI", "write" },
+    { "yomI", "read" },
+    { "nomI", "drink" },
+    { "agE", "give" },
+    { "moraI", "receive" },
+    { "butsI", "hit" },
+    { "kerI", "kick" },
+    { "shaberI", "talk" },
+    { "yarI", "do" },
     { "yorokobI", "enjoy" }
 };
 
@@ -629,8 +629,8 @@ string getEword(string jword)
             return lexicon[i].english; //return the english translation
     }
 
-        else //otherwise the loop checked every word and no match found so its not in the dictionary 
-            return jword; //return the japanese word
+        //otherwise the loop checked every word and no match found so its not in the dictionary 
+        return jword; //return the japanese word
 }
 
 // ----- Changes to the parser.cpp content ---------------------
@@ -675,5 +675,3 @@ bool isBGKMPR(char c)
 {
     return(c == 'b' || c == 'g' || c == 'k' || c == 'm' || c == 'p' || c == 'r');
 }
-
-
