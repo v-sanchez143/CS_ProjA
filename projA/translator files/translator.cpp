@@ -410,6 +410,26 @@ string getEword(string jword)
 }
 
 
+//---------- HELPER FUNCTIONS from scanner.cpp--------------------
+
+//true if c is a vowel(a e i o u I E)
+bool isVowel(char c) //replaces the V in the DFA trs
+{
+    return(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'I' || c == 'E');
+}
+
+//true if c is d/w/z/j ** note y not included because it have its own special rule (check notes) **
+bool isDWZJ(char c)
+{
+    return(c == 'd' || c == 'w' || c == 'z' || c == 'j');
+}
+
+//true if c is b/g/k/m/p/r ** note h & n not included because they have their own special rule (check notes) **
+bool isBGKMPR(char c)
+{
+    return(c == 'b' || c == 'g' || c == 'k' || c == 'm' || c == 'p' || c == 'r');
+}
+
 // ----- RDP functions - one per non-term -------------------
 
 // ** Make each non-terminal into a function here
@@ -696,23 +716,3 @@ int main()
 }// end
 //** require no other input files!
 
-
-//---------- HELPER FUNCTIONS from scanner.cpp--------------------
-
-//true if c is a vowel(a e i o u I E)
-bool isVowel(char c) //replaces the V in the DFA trs
-{
-    return(c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'I' || c == 'E');
-}
-
-//true if c is d/w/z/j ** note y not included because it have its own special rule (check notes) **
-bool isDWZJ(char c)
-{
-    return(c == 'd' || c == 'w' || c == 'z' || c == 'j');
-}
-
-//true if c is b/g/k/m/p/r ** note h & n not included because they have their own special rule (check notes) **
-bool isBGKMPR(char c)
-{
-    return(c == 'b' || c == 'g' || c == 'k' || c == 'm' || c == 'p' || c == 'r');
-}
