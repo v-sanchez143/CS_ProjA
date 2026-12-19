@@ -438,7 +438,7 @@ string story()
     string s1 = sentence(); //translation of 1st sentence [every story has a sentence minimum]
     string s2 = story_prime(); //translation of the rest 
     //whether there's another sentence or not [epsilon] 
-    return s1 + '\n' + s2;
+    return s1 + s2;
 } //end of story
 
 // Grammar: <story_prime> -> <sentence> <story_prime> | epsilon
