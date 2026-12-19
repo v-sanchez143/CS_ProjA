@@ -458,7 +458,7 @@ string story()
     string s1 = sentence(); //translation of 1st sentence [every story has a sentence minimum]
     string s2 = story_prime(); //translation of the rest 
     //whether there's another sentence or not [epsilon] 
-    return s1 + s2;
+    return s1 + '\n ' s2;
 } //end of story
 
 // Grammar: <story_prime> -> <sentence> <story_prime> | epsilon
@@ -677,7 +677,7 @@ string tense()
         return "VERB" + ' ';
     case VERBNEG:
         match(VERBNEG); //match to check[VERBNEG is a terminal from the scanner]
-        return "VERBPASTNEG" + ' ';
+        return "VERBNEG" + ' ';
     default:    //syntax error bc it should be one of the 4 tense token types
         syntaxerror2(saved_lexeme, "tense");
     }
@@ -692,8 +692,10 @@ string be()
     switch (next_token())
     {
     case IS:
+        match (BE);
         return "IS" + ' ';
     case WAS:
+        match(WAS);
         return "WAS" + ' ';
     default:
         syntaxerror2(saved_lexeme, "be");
