@@ -251,7 +251,6 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
 tokentype saved_token; //holds the tonken's type
 string saved_lexeme; //holds the word itself
 bool token_available = false; //true = we have a token that hasn't been matched yet
-
 // ** Need syntaxerror1 and syntaxerror2 functions (each takes 2 args)
 //    to display syntax error messages as specified by me.  
 
@@ -316,6 +315,100 @@ bool match(tokentype expected)
         return true;
     }
 } //end of match
+
+
+
+//=================================================
+// File translator.cpp written by Group Number: 7
+//=================================================
+
+// ----- Additions to the parser.cpp ---------------------
+
+// ** Declare Lexicon (i.e. dictionary) that will hold the content of lexicon.txt
+// Make sure it is easy and fast to look up the translation.
+// Do not change the format or content of lexicon.txt 
+//  Done by: Rgee Capili
+
+// ** structuring the lexicon similar to reservedwords table [from scanner]
+// ** Do not require any file input for this. Hard code the table.
+struct lexiconEntry
+{
+    string japanese; //japanese word
+    string english; //englilsh word translation
+};
+
+const int LEXICONSIZE = 48; //amt of words in the (lexicon) dictionary
+lexiconEntry lexicon[LEXICONSIZE] =
+{
+    //{japanese, english}
+    {"watashi", "I/me"},
+    {"anata", "you"},
+    { "kare", "he/him" },
+    { "kanojo", "she/her" },
+    { "sore", "it" },
+    { "mata", "Also" },
+    { "soshite", "Then" },
+    { "shikashi", "However" },
+    { "dakara", "Therefore" },
+    { "daigaku", "college" },
+    { "kurasu", "class" },
+    { "hon", "book" },
+    { "tesuto", "test" },
+    { "ie", "home" },
+    { "isu", "chair" },
+    { "seito", "student" },
+    { "sensei", "teacher" },
+    { "tomodachi", "friend" },
+    { "jidoosha", "car" },
+    { "gyuunyuu", "milk" },
+    { "biiru", "beer" },
+    { "choucho", "butterfly" },
+    { "ryouri", "cooking" },
+    { "toire", "restroom" },
+    { "gohan", "meal" },
+    { "okane", "money" },
+
+    { "yasashii", "easy" },
+    { "muzukashii", "difficult" },
+    { "ureshii", "pleased" },
+    { "shiawase", "happy" },
+    { "kanashii", "sad" },
+    { "omoi", "heavy" },
+    { "oishii", "delicious" },
+    { "tennen", "natural" },
+
+    { "nakI", "cry" },
+    { "ikI", "go" },
+    { "tabE", "eat" },
+    { "ukE", "take" },
+    { "kakI", "write" },
+    { "yomI", "read" },
+    { "nomI", "drink" },
+    { "agE", "give" },
+    { "moraI", "receive" },
+    { "butsI", "hit" },
+    { "kerI", "kick" },
+    { "shaberI", "talk" },
+    { "yarI", "do" },
+    { "yorokobI", "enjoy" }
+};
+
+// ** Additions to parser.cpp here:
+//    getEword() - using the current saved_lexeme, look up the English word
+//                 in Lexicon. If it is there return the English word, otherwise return the original lexeme
+//  Done by: Rgee capili
+string getEword(string jword)
+{
+    for (int i = 0; i < LEXICONSIZE; i++) //look at each dictionary word
+    {
+        if (jword == lexicon[i].japanese) //if found a match
+            return lexicon[i].english; //return the english translation
+    }
+
+        //otherwise the loop checked every word and no match found so its not in the dictionary 
+        return jword; //return the japanese word
+}
+
 
 // ----- RDP functions - one per non-term -------------------
 
@@ -591,98 +684,6 @@ string be()
 } //end of be
 
 //end of parser.cpp functions
-
-
-//=================================================
-// File translator.cpp written by Group Number: 7
-//=================================================
-
-// ----- Additions to the parser.cpp ---------------------
-
-// ** Declare Lexicon (i.e. dictionary) that will hold the content of lexicon.txt
-// Make sure it is easy and fast to look up the translation.
-// Do not change the format or content of lexicon.txt 
-//  Done by: Rgee Capili
-
-// ** structuring the lexicon similar to reservedwords table [from scanner]
-// ** Do not require any file input for this. Hard code the table.
-struct lexiconEntry
-{
-    string japanese; //japanese word
-    string english; //englilsh word translation
-};
-
-const int LEXICONSIZE = 48; //amt of words in the (lexicon) dictionary
-lexiconEntry lexicon[LEXICONSIZE] =
-{
-    //{japanese, english}
-    {"watashi", "I/me"},
-    {"anata", "you"},
-    { "kare", "he/him" },
-    { "kanojo", "she/her" },
-    { "sore", "it" },
-    { "mata", "Also" },
-    { "soshite", "Then" },
-    { "shikashi", "However" },
-    { "dakara", "Therefore" },
-    { "daigaku", "college" },
-    { "kurasu", "class" },
-    { "hon", "book" },
-    { "tesuto", "test" },
-    { "ie", "home" },
-    { "isu", "chair" },
-    { "seito", "student" },
-    { "sensei", "teacher" },
-    { "tomodachi", "friend" },
-    { "jidoosha", "car" },
-    { "gyuunyuu", "milk" },
-    { "biiru", "beer" },
-    { "choucho", "butterfly" },
-    { "ryouri", "cooking" },
-    { "toire", "restroom" },
-    { "gohan", "meal" },
-    { "okane", "money" },
-
-    { "yasashii", "easy" },
-    { "muzukashii", "difficult" },
-    { "ureshii", "pleased" },
-    { "shiawase", "happy" },
-    { "kanashii", "sad" },
-    { "omoi", "heavy" },
-    { "oishii", "delicious" },
-    { "tennen", "natural" },
-
-    { "nakI", "cry" },
-    { "ikI", "go" },
-    { "tabE", "eat" },
-    { "ukE", "take" },
-    { "kakI", "write" },
-    { "yomI", "read" },
-    { "nomI", "drink" },
-    { "agE", "give" },
-    { "moraI", "receive" },
-    { "butsI", "hit" },
-    { "kerI", "kick" },
-    { "shaberI", "talk" },
-    { "yarI", "do" },
-    { "yorokobI", "enjoy" }
-};
-
-// ** Additions to parser.cpp here:
-//    getEword() - using the current saved_lexeme, look up the English word
-//                 in Lexicon. If it is there return the English word, otherwise return the original lexeme
-//  Done by: Rgee capili
-string getEword(string jword)
-{
-    for (int i = 0; i < LEXICONSIZE; i++) //look at each dictionary word
-    {
-        if (jword == lexicon[i].japanese) //if found a match
-            return lexicon[i].english; //return the english translation
-    }
-
-        //otherwise the loop checked every word and no match found so its not in the dictionary 
-        return jword; //return the japanese word
-}
 
 
 //----------- Driver ---------------------------
