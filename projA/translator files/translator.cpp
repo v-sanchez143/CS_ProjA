@@ -233,6 +233,14 @@ void scanner(tokentype& tt, string& w) //tt & w are pbr(&) so the values set her
 
 //end of scanner.cpp functions
  
+// ----- Changes to the parser.cpp content ---------------------
+
+// ** Comment update: Be sure to put the corresponding grammar 
+//    rule with translator rules above each non-terminal function.
+
+// ** Remove the print() statements in each non-terminal function and match().
+
+// ** Each non-terminal function should return the translated English string.
 
 // --------- Parser.cpp functions -------------------------
 
@@ -304,7 +312,6 @@ bool match(tokentype expected)
     //Otherwise token matches
     else
     {
-        cout << "Matched " << tokenName[expected] << endl;
         token_available = false; //token used up
         return true;
     }
@@ -316,149 +323,184 @@ bool match(tokentype expected)
 // ** Be sure to put the corresponding grammar rule above each function
 // ** Be sure to put the name of the programmer above each function
 
+//[parser.cpp] void -> [translator.cpp] string
 //prototypes for RDP functions:
-void story();
-void story_prime();
-void sentence();
-void after_subject();
-void after_noun();
-void after_object();
-void connector();
-void noun();
-void verb();
-void tense();
-void be();
+string story();
+string story_prime();
+string sentence();
+string after_subject();
+string after_noun();
+string after_object();
+string connector();
+string noun();
+string verb();
+string tense();
+string be();
 
 // Grammar: <story> -> <sentence> <story_prime>
+// Translation: T(<story>) = T(<sentence>) + '\n' + T(<story_prime>)
 // Done by: manya sanchez & rgee capili
-void story()
+string story()
 {
-    cout << "Processing <story>\n";
-    sentence(); //call sentence to read the sentence [every story has a sentence minimum]
-    story_prime(); //call story_prime whether there's another sentence or not [epsilon] 
-    //the expression and read the next expression or end bc no more sentences 
+    string s1 = sentence(); //translation of 1st sentence [every story has a sentence minimum]
+    string s2 = story_prime(); //translation of the rest 
+    //whether there's another sentence or not [epsilon] 
+    return s1 + '\n' + s2;
 } //end of story
 
 // Grammar: <story_prime> -> <sentence> <story_prime> | epsilon
 // Done by: manya sanchez & rgee capili
 //recursion "is there another sentence or done?"
-void story_prime()
+// Translation: T(<story_prime>) = (sentence) + '\n' + T(<story_prime>)
+// = "" (epsilon)
+string story_prime()
 {
-    cout << "Processing <story_prime>\n";
-
     switch (next_token()) //sentence can only start with cases (token types): CONNECTOR or WORD1 or PRONOUN
     {
     case CONNECTOR:
     case WORD1:
     case PRONOUN:
-        sentence(); //there's another sentence -> read it
-        story_prime(); //recursively call it to check if there are more sentences
-        break;
-
+    {
+        string s1 = sentence(); //translate the sentence
+        string s2 = story_prime(); //recursively call it to translate the rest
+        return s1 + '\n' + s2;
+    }
     default: //eofm / epsilon
-        return;
+        return ""; //return blank
     }
 
 } //end of story_prime
 
 // Grammar: <sentence> -> <connector> <noun> SUBJECT <afterSUBJECT>
+// Translation: T(<sentence>) = T(<connector>) + T(<noun>) + T(<after_subject>)
 // Done by: manya sanchez & rgee capili
-void sentence()
+string sentence()
 {
-    cout << "Processing <sentence>\n";
-    connector(); //call connector [connector|epsilon]
-    noun(); //word1|pronoun
+    string c = connector();
+    string n = noun(); //the subject of sentence 'wa'
     match(SUBJECT); //call match to check [SUBJECT is a terminal from the scanner]
-    after_subject(); //the next possibilities/cases after subject
+    string as = after_subject(); //the rest after the subject
+    return c + n + as;
 } //end of sentence
 
 // Grammar: <after_subject> -> <verb> <tense> PERIOD
 //             | <noun> <afterNOUN>
+// Translation: T(<after_subject>) = T(<verb>) + T(<tense>)
+// = T(<after_noun>) + T(<noun>')
 // Done by: manya sanchez & rgee capili
-void after_subject()
+string after_subject()
 {
-    cout << "Processing <after_subject>\n";
     switch (next_token())
     {
     case WORD2:   //<verb> starts w/ WORD2
-        verb();
-        tense();
+        string v = verb();
+        string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return v + t;
         //<noun> starts either w/ WORD1 or PRONOUN
     case WORD1:
     case PRONOUN:
-        noun();
-        after_noun();
-        break;
+    {
+        string n1 = noun();
+        string an = after_noun(); //translate the rest of sentence
+        return an + n1;
+    }
+
     default: //syntax error bc it should be a noun or verb token type
         //error func expects a string for the second parameter
         //so the function is sent as a string
         syntaxerror2(saved_lexeme, "after_subject");
 
     }
+
+    return ""; //return blank
 } //end of after_subject
 
 // Grammar: <after_noun> -> <be> PERIOD | DESTINATION <verb> <tense> 
 //                PERIOD | OBJECT <after_object>
+// Translation: T(<after_noun>)
+// = T(<be>)
+// = T(<verb>) + T(<tense>) + "to "
+// = T(<after_object>)
 // Done by: Manya Sanchez & rgee capili
-void after_noun()
+string after_noun()
 {
-    cout << "Processing <after_noun>\n";
     switch (next_token())
     {
         //<be> starts either w/ IS or WAS
     case IS:
     case WAS:
-        be();
+    {
+        string b = be();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return b;
+    }
+
     case DESTINATION:
+    {
         match(DESTINATION); //call match to check [DESTINATION is a terminal from the scanner]
-        verb();
-        tense();
+        string v = verb();
+        string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return v + t + "to ";
+    }
+
     case OBJECT:
         match(OBJECT); //call match to check [OBJECT is a terminal from the scanner]
-        after_object();
-        break;
+        return after_object();
+        
         //none match -> syntax error
     default:
         syntaxerror2(saved_lexeme, "after_noun"); //print error and halt
-
     }
+
+    return ""; //return blank
 } //end of after_noun
 
-// Grammar: <after_object>-> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
+// Grammar: <after_object> -> <verb> <tense> PERIOD | <noun> DESTINATION <verb> <tense> PERIOD
+// Translation: T(<after_object>)
+// = T(<verb>) + T(<tense>)
+// = T(<after_object>) = T(<verb>) + T(<tense>) + "to " + T(<noun>'')
 // Done by: Manya Sanchez & rgee capili
-void after_object()
+string after_object()
 {
-    cout << "Processing <after_object>\n";
     switch (next_token())
     {
     case WORD2: //<verb> starts w/ WORD2
-        verb();
-        tense();
+    {
+        string v = verb();
+        string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return v + t
+    }
+
         //<noun> starts either w/ WORD1 or PRONOUN
     case WORD1:
     case PRONOUN:
-        noun();
+    {
+        string n2 =noun();
         match(DESTINATION); //call match to check [DESTINATION is a terminal from the scanner]
-        verb();
-        tense();
+        string v = verb();
+        string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return v + t + "to " + n2;
+    }
+
     default:    //syntax error: should be verb or noun token type
         syntaxerror2(saved_lexeme, "after_object");
     }
+
+    return ""; //return blank
+
 } //end of after_object
 
+//translations involve getEword
 // Grammar: <connector> -> CONNECTOR |epsilon
+// Translation: T(<connector>)
+// = getEword(saved_lexeme) + ' '
+// = ""
 // Done by: Manya Sanchez & rgee capili
-void connector()
+string connector()
 {
     cout << "Processing <connector>\n";
     switch (next_token())
@@ -473,8 +515,9 @@ void connector()
 } //end of connector
 
 // Grammar: <noun> -> WORD1 | PRONOUN
+// Translation: T(<noun>) = getEword(saved_lexeme) + ' '
 // Done by: Manya Sanchez & rgee capili
-void noun()
+string noun()
 {
     cout << "Processing <noun>\n";
     switch (next_token())
@@ -491,16 +534,19 @@ void noun()
 } //end of noun
 
 // Grammar: <verb> -> WORD2
+// Translation: T(<verb>) = getEword(saved_lexeme) + ' '
 // Done by: Manya Sanchez & rgee capili
-void verb()
+string verb()
 {
     cout << "Processing <verb>\n";
     match(WORD2); //only one possible choice so match directky
 } //end of verb
 
-// Grammar: <tense> -> VERBPAST | VERBPASTNEG |VERB |VERBNEG
+//translations do not involve getEword
+// Grammar: <tense> -> VERBPAST | VERBPASTNEG | VERB | VERBNEG
+// Translation: T(<tense>) = "VERBPAST " | "VERBPASTNEG " | "VERB " | "VERBNEG "
 // Done by: Manya Sanchez & rgee capili
-void tense()
+string tense()
 {
     cout << "Processing <tense>\n";
     switch (next_token()) {
@@ -522,8 +568,9 @@ void tense()
 } //end of tense
 
 // Grammar: <be> -> IS | WAS 
+// Translation: T(<be>) = "IS " | "WAS "
 // Done by: Manya Sanchez & rgee capili
-void be()
+string be()
 {
     cout << "Processing <be>\n";
     switch (next_token())
@@ -632,15 +679,6 @@ string getEword(string jword)
         //otherwise the loop checked every word and no match found so its not in the dictionary 
         return jword; //return the japanese word
 }
-
-// ----- Changes to the parser.cpp content ---------------------
-
-// ** Comment update: Be sure to put the corresponding grammar 
-//    rule with translator rules above each non-terminal function.
-
-// ** Remove the print() statements in each non-terminal function and match().
-
-// ** Each non-terminal function should return the translated English string.
 
 
 //----------- Driver ---------------------------
