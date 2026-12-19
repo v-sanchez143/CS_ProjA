@@ -1,24 +1,27 @@
 
 Fill this and submit with the file.
 
-GROUP#:
+GROUP#: 7
 
 Must have divided the work as specified.
 If the member did not fully contribute to the assigned part,
 do not list their name!!!!!
 1.State who did what by indicating: 
-  Member A tasks (update rules) - who:
-  Member B tasks (copy parser functions, add comments) - who:
-  Member C tasks (dictionary and getEword) - who:
+  Member A tasks (update rules) - who: Manya and R-gee
+  Member B tasks (copy parser functions, add comments) - who: R-gee
+  Member C tasks (dictionary and getEword) - who: R-gee
   Who updated which parser functions?
    functions         who
    -------------  ---------
+updated rules R-gee and Manya
 
   
 
 2. You have included all the required comments?
    (updated the grammar rules in comments?)
+   yes
 
 3. The project produced correct output?
-
+ 
+ no bugs but not the correct output.
 

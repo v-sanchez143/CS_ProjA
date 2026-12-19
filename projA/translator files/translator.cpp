@@ -648,16 +648,16 @@ string tense()
     switch (next_token()) {
     case VERBPAST:
         match(VERBPAST); //match to check[VERBPAST is a terminal from the scanner]
-        return "VERBPAST";
+        return "VERBPAST" + " ";
     case VERBPASTNEG:
         match(VERBPASTNEG); //match to check[VERBPASTNEG is a terminal from the scanner]
-        return "VERBPASTNEG";
+        return "VERBPASTNEG" + " ";
     case VERB:
         match(VERB); //match to check[VERB is a terminal from the scanner]
-        return "VERB";
+        return "VERB" +" ";
     case VERBNEG:
         match(VERBNEG); //match to check[VERBNEG is a terminal from the scanner]
-        return "VERBPASTNEG";
+        return "VERBPASTNEG" +" ";
     default:    //syntax error bc it should be one of the 4 tense token types
         syntaxerror2(saved_lexeme, "tense");
     }
@@ -672,11 +672,9 @@ string be()
     switch (next_token())
     {
     case IS:
-        match(IS); //call match to check[IS is a terminal from the scanner]
-        return "IS";
+        return "IS" + " ";
     case WAS:
-        match(WAS); //call match to check [PERIOD is a terminal from the scanner]
-        return "WAS";
+        return "WAS" + " ";
     default:
         syntaxerror2(saved_lexeme, "be");
     }
