@@ -393,12 +393,15 @@ string after_subject()
     switch (next_token())
     {
     case WORD2:   //<verb> starts w/ WORD2
+        {  
         string v = verb();
         string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
         return v + t;
-        //<noun> starts either w/ WORD1 or PRONOUN
+        //<noun> starts either w/ WORD1 or PRONOUN      
+        }
     case WORD1:
+        {}
     case PRONOUN:
     {
         string n1 = noun();
@@ -471,7 +474,7 @@ string after_object()
         string v = verb();
         string t = tense();
         match(PERIOD); //call match to check [PERIOD is a terminal from the scanner]
-        return v + t
+        return v + t;
     }
 
         //<noun> starts either w/ WORD1 or PRONOUN
@@ -502,16 +505,16 @@ string after_object()
 // Done by: Manya Sanchez & rgee capili
 string connector()
 {
-    cout << "Processing <connector>\n";
     switch (next_token())
     {
     case CONNECTOR:
         match(CONNECTOR); //call match to check [CONNECTOR is a terminal from the scanner]
-        break;
+        return getEword(saved_lexeme) + ' ';
         //no connector: eofm / epsilon
     default:
         break;
     }
+    return "";
 } //end of connector
 
 // Grammar: <noun> -> WORD1 | PRONOUN
@@ -519,18 +522,18 @@ string connector()
 // Done by: Manya Sanchez & rgee capili
 string noun()
 {
-    cout << "Processing <noun>\n";
     switch (next_token())
     {
     case WORD1:
         match(WORD1); //call match to check [WORD1 is a terminal from the scanner]
-        break;
+         return getEword(saved_lexeme) + ' ';
     case PRONOUN:
         match(PRONOUN); //call match to check [PRONOUN is a terminal from the scanner]
-        break;
+         return getEword(saved_lexeme) + ' ';
     default:    //syntax error bc it should be word1 | pronoun token type
         syntaxerror2(saved_lexeme, "noun");
     }
+    return "";
 } //end of noun
 
 // Grammar: <verb> -> WORD2
@@ -538,8 +541,9 @@ string noun()
 // Done by: Manya Sanchez & rgee capili
 string verb()
 {
-    cout << "Processing <verb>\n";
     match(WORD2); //only one possible choice so match directky
+     return getEword(saved_lexeme) + ' ';
+
 } //end of verb
 
 //translations do not involve getEword
@@ -548,23 +552,23 @@ string verb()
 // Done by: Manya Sanchez & rgee capili
 string tense()
 {
-    cout << "Processing <tense>\n";
     switch (next_token()) {
     case VERBPAST:
         match(VERBPAST); //match to check[VERBPAST is a terminal from the scanner]
-        break;
+        return "VERBPAST";
     case VERBPASTNEG:
         match(VERBPASTNEG); //match to check[VERBPASTNEG is a terminal from the scanner]
-        break;
+        return "VERBPASTNEG";
     case VERB:
         match(VERB); //match to check[VERB is a terminal from the scanner]
-        break;
+        return "VERB";
     case VERBNEG:
         match(VERBNEG); //match to check[VERBNEG is a terminal from the scanner]
-        break;
+        return "VERBPASTNEG";
     default:    //syntax error bc it should be one of the 4 tense token types
         syntaxerror2(saved_lexeme, "tense");
     }
+    return "";
 } //end of tense
 
 // Grammar: <be> -> IS | WAS 
@@ -572,18 +576,18 @@ string tense()
 // Done by: Manya Sanchez & rgee capili
 string be()
 {
-    cout << "Processing <be>\n";
     switch (next_token())
     {
     case IS:
         match(IS); //call match to check[IS is a terminal from the scanner]
-        break;
+        return "IS";
     case WAS:
         match(WAS); //call match to check [PERIOD is a terminal from the scanner]
-        break;
+        return "WAS";
     default:
         syntaxerror2(saved_lexeme, "be");
     }
+    return "";
 } //end of be
 
 //end of parser.cpp functions
